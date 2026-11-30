@@ -30369,5 +30369,85 @@
         "url": "https://docs.microsoft.com/sharepoint/dev/declarative-customization/formatting-syntax-reference"
       }
     ]
+  },
+  {
+    "name": "pnp-list-formatting-kpi-scorecard",
+    "reponame": "kpi-scorecard",
+    "version": "1.0.0.0",
+    "source": "pnp",
+    "title": "KPI Scorecard",
+    "shortDescription": "This sample displays each KPI as a card (List and Gallery layouts) with the current value, target progress, trend against the previous period and red/amber/green status.",
+    "url": "https://github.com/pnp/list-formatting/tree/master/view-samples/kpi-scorecard",
+    "longDescription": [
+      "This sample formats a List view so that each KPI is a landscape card, one per row. Each card shows the KPI name, category, owner, current value with optional prefix and suffix, the change since the previous period, and a progress bar with a target marker. A Direction column controls whether higher or lower values are better, so metrics such as churn or defect counts are coloured correctly. For the Gallery layout, a companion tile format shows the same content on 300 x 200 px tiles."
+    ],
+    "creationDateTime": "2026-12-01T00:00:00.000Z",
+    "updateDateTime": "2026-12-01T00:00:00.000Z",
+    "products": [
+      "SharePoint",
+      "Microsoft Lists"
+    ],
+    "categories": [
+      "Status / Progress"
+    ],
+    "metadata": [
+      {
+        "key": "LIST-SAMPLE-TYPE",
+        "value": "View"
+      },
+      {
+        "key": "SHAREPOINT-COMPATIBILITY",
+        "value": "SharePoint Online"
+      },
+      {
+        "key": "SAMPLE-CATEGORIES",
+        "value": "Cards, Status / Progress, Trending"
+      },
+      {
+        "key": "LIST-COLUMN-TYPE",
+        "value": ""
+      },
+      {
+        "key": "FORMATTING-TOKENS",
+        "value": ""
+      },
+      {
+        "key": "FORMATTING-OPERATORS",
+        "value": "abs, floor, getUserImage"
+      },
+      {
+        "key": "FORMATTING-ACTIONS",
+        "value": ""
+      },
+      {
+        "key": "FORMATTING-FEATURES",
+        "value": "hideSelection, hideColumnHeader"
+      },
+      {
+        "key": "CLASSES",
+        "value": ""
+      }
+    ],
+    "thumbnails": [
+      {
+        "type": "image",
+        "order": 100,
+        "url": "https://raw.githubusercontent.com/pnp/List-Formatting/master/view-samples/kpi-scorecard/assets/screenshot.png",
+        "alt": "KPI cards, one per row, showing values, trends, target progress bars and red, amber and green status edges"
+      }
+    ],
+    "authors": [
+      {
+        "gitHubAccount": "sudeepghatak",
+        "pictureUrl": "https://github.com/sudeepghatak.png"
+      }
+    ],
+    "references": [
+      {
+        "name": "Use view formatting to customize SharePoint",
+        "description": "You can use view formatting to customize how items in SharePoint lists and libraries are displayed. To do this, you construct a JSON object that describes the elements that are displayed when an item is loaded in a view and any styles to be applied to those elements.",
+        "url": "https://docs.microsoft.com/sharepoint/dev/declarative-customization/view-formatting"
+      }
+    ]
   }
 ]

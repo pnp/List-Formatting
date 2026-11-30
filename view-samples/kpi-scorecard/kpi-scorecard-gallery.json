@@ -1,0 +1,218 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/tile-formatting.schema.json",
+  "height": 200,
+  "width": 300,
+  "hideSelection": true,
+  "fillHorizontally": false,
+  "formatter": {
+    "elmType": "div",
+    "attributes": {
+      "class": "sp-card-container"
+    },
+    "style": {
+      "position": "relative",
+      "box-sizing": "border-box",
+      "width": "100%",
+      "height": "100%",
+      "padding": "14px 16px",
+      "background-color": "#ffffff",
+      "border-top": "='5px solid ' + if(if([$Direction] == 'Lower', if([$Value] <= 0, 1, [$Target] / [$Value]), if([$Target] <= 0, 1, [$Value] / [$Target])) >= 1, '#107c10', if(if([$Direction] == 'Lower', if([$Value] <= 0, 1, [$Target] / [$Value]), if([$Target] <= 0, 1, [$Value] / [$Target])) >= 0.9, '#c47f17', '#c4314b'))",
+      "border-radius": "10px",
+      "box-shadow": "0 2px 8px rgba(0,0,0,.10)",
+      "font-family": "Segoe UI, sans-serif",
+      "display": "flex",
+      "flex-direction": "column",
+      "justify-content": "space-between",
+      "overflow": "hidden"
+    },
+    "children": [
+      {
+        "elmType": "div",
+        "attributes": {
+          "class": "sp-card-defaultClickButton",
+          "role": "button",
+          "aria-label": "=[$Title]"
+        },
+        "style": {
+          "position": "absolute",
+          "top": "0",
+          "left": "0",
+          "right": "0",
+          "bottom": "0"
+        }
+      },
+      {
+        "elmType": "div",
+        "style": {
+          "min-width": "0"
+        },
+        "children": [
+          {
+            "elmType": "div",
+            "attributes": {
+              "title": "[$Title]"
+            },
+            "style": {
+              "font-size": "14px",
+              "font-weight": "600",
+              "color": "#201f1e",
+              "white-space": "nowrap",
+              "overflow": "hidden",
+              "text-overflow": "ellipsis"
+            },
+            "txtContent": "[$Title]"
+          },
+          {
+            "elmType": "div",
+            "style": {
+              "display": "flex",
+              "align-items": "center",
+              "gap": "8px",
+              "margin-top": "6px",
+              "font-size": "11px",
+              "color": "#605e5c",
+              "min-width": "0"
+            },
+            "children": [
+              {
+                "elmType": "span",
+                "style": {
+                  "padding": "2px 8px",
+                  "border-radius": "10px",
+                  "background-color": "#f3f2f1",
+                  "color": "#323130",
+                  "flex": "0 0 auto"
+                },
+                "txtContent": "[$Category]"
+              },
+              {
+                "elmType": "img",
+                "attributes": {
+                  "src": "=getUserImage([$Owner.email], 'S')"
+                },
+                "style": {
+                  "width": "20px",
+                  "height": "20px",
+                  "border-radius": "50%",
+                  "flex": "0 0 auto"
+                }
+              },
+              {
+                "elmType": "span",
+                "style": {
+                  "white-space": "nowrap",
+                  "overflow": "hidden",
+                  "text-overflow": "ellipsis"
+                },
+                "txtContent": "[$Owner.title]"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "elmType": "div",
+        "children": [
+          {
+            "elmType": "div",
+            "style": {
+              "font-size": "30px",
+              "font-weight": "700",
+              "line-height": "1.1",
+              "color": "#201f1e"
+            },
+            "txtContent": "=[$Prefix] + [$Value] + [$Suffix]"
+          },
+          {
+            "elmType": "div",
+            "style": {
+              "font-size": "12px",
+              "font-weight": "600",
+              "color": "=if([$Value] == [$Previous], '#605e5c', if([$Direction] == 'Lower', if([$Value] < [$Previous], '#107c10', '#c4314b'), if([$Value] > [$Previous], '#107c10', '#c4314b')))"
+            },
+            "children": [
+              {
+                "elmType": "span",
+                "style": {},
+                "txtContent": "=if([$Value] > [$Previous], '▲ ', if([$Value] < [$Previous], '▼ ', '– ')) + [$Prefix] + (floor(abs([$Value] - [$Previous]) * 100 + 0.5) / 100) + [$Suffix] + ' '"
+              },
+              {
+                "elmType": "span",
+                "style": {
+                  "color": "#605e5c",
+                  "font-weight": "400"
+                },
+                "txtContent": "vs previous"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "elmType": "div",
+        "children": [
+          {
+            "elmType": "div",
+            "style": {
+              "position": "relative",
+              "height": "8px",
+              "background-color": "#edebe9",
+              "border-radius": "4px"
+            },
+            "children": [
+              {
+                "elmType": "div",
+                "style": {
+                  "height": "100%",
+                  "border-radius": "4px",
+                  "background-color": "=if(if([$Direction] == 'Lower', if([$Value] <= 0, 1, [$Target] / [$Value]), if([$Target] <= 0, 1, [$Value] / [$Target])) >= 1, '#107c10', if(if([$Direction] == 'Lower', if([$Value] <= 0, 1, [$Target] / [$Value]), if([$Target] <= 0, 1, [$Value] / [$Target])) >= 0.9, '#c47f17', '#c4314b'))",
+                  "width": "=([$Value] / (if(if([$Value] > [$Target], [$Value], [$Target]) <= 0, 1, if([$Value] > [$Target], [$Value], [$Target]) * 1.15)) * 100) + '%'"
+                }
+              },
+              {
+                "elmType": "div",
+                "attributes": {
+                  "title": "Target"
+                },
+                "style": {
+                  "position": "absolute",
+                  "top": "-4px",
+                  "width": "2px",
+                  "height": "16px",
+                  "background-color": "#201f1e",
+                  "left": "=([$Target] / (if(if([$Value] > [$Target], [$Value], [$Target]) <= 0, 1, if([$Value] > [$Target], [$Value], [$Target]) * 1.15)) * 100) + '%'"
+                }
+              }
+            ]
+          },
+          {
+            "elmType": "div",
+            "style": {
+              "display": "flex",
+              "justify-content": "space-between",
+              "gap": "8px",
+              "font-size": "11px",
+              "color": "#605e5c",
+              "margin-top": "8px"
+            },
+            "children": [
+              {
+                "elmType": "span",
+                "style": {},
+                "txtContent": "='Target ' + [$Prefix] + [$Target] + [$Suffix] + if([$Direction] == 'Lower', ' · ↓ better', ' · ↑ better')"
+              },
+              {
+                "elmType": "span",
+                "style": {
+                  "font-weight": "700",
+                  "color": "=if(if([$Direction] == 'Lower', if([$Value] <= 0, 1, [$Target] / [$Value]), if([$Target] <= 0, 1, [$Value] / [$Target])) >= 1, '#107c10', if(if([$Direction] == 'Lower', if([$Value] <= 0, 1, [$Target] / [$Value]), if([$Target] <= 0, 1, [$Value] / [$Target])) >= 0.9, '#c47f17', '#c4314b'))"
+                },
+                "txtContent": "=floor(if([$Direction] == 'Lower', if([$Value] <= 0, 1, [$Target] / [$Value]), if([$Target] <= 0, 1, [$Value] / [$Target])) * 100 + 0.5) + '%'"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
