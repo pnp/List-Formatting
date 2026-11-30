@@ -15,7 +15,7 @@ A **Direction** column tells the format whether higher or lower values are bette
 
 ![screenshot of the sample](./assets/screenshot.png)
 
-> The screenshot is a preview rendered locally from the format with the six sample items below.
+> The screenshot is a preview of the List format rendered locally with the six sample items below. A Gallery screenshot is not included yet.
 
 ## How the status is calculated
 
@@ -30,7 +30,7 @@ Progress of 100% or more always means on target or better.
 - **Amber**: 90% to under 100%
 - **Red**: under 90%
 
-The trend arrow shows the raw direction of change, but its colour shows whether the change is good for that metric. The thresholds are set in the `rag` expressions in the JSON and can be changed there.
+The trend arrow shows the raw direction of change, but its colour shows whether the change is good for that metric. The 100% and 90% thresholds appear in the colour expressions in the JSON (the `>= 1` and `>= 0.9` tests) and can be changed there. They are repeated in both files, so change them in both.
 
 ## View requirements
 
@@ -60,26 +60,38 @@ By default the script adds 20 items: the six from the screenshot plus 14 extra d
 
 ### Create a view and apply the JSON manually
 
-Use these steps if you already have the list, or if the script could not apply a format. Create the columns from the table above first, using the internal names shown.
+Use these steps if you already have the list, or if the script could not apply a format. Create the columns from the table above first, using the internal names shown. You need permission to create and edit views on the list.
 
-**List view (one card per row, `kpi-scorecard.json`)**
+#### Gallery view (tiles, `kpi-scorecard-gallery.json`)
 
-1. Open the list and select the view drop-down at the top right (for example **All Items**), then **Save view as** and name it `KPI Scorecard`. Alternatively, select **Add view** (or **Create new view**) > **List**.
-2. Make sure the view shows the columns Title, Category, Direction, Value, Target, Previous, Prefix, Suffix and Owner. Use **Edit current view** > **Columns** to add any that are missing. Columns that are not in the view are not available to the format.
-3. Select the layout drop-down (**List** / **Compact list** / **Gallery**) at the top right and choose **Format current view**.
-4. In the **Format view** pane, choose **List**, then select **Advanced mode** at the bottom.
-5. Delete the existing JSON, paste the contents of [kpi-scorecard.json](./kpi-scorecard.json), and select **Preview** to check it.
-6. Select **Save**.
+1. Open the list and select the view drop-down at the top right (for example **All Items**), then **Create new view**.
+2. Name the view `KPI Scorecard (Gallery)`, choose **Gallery** as the view type and select **Create**.
+3. Make sure the view shows the columns Title, Category, Direction, Value, Target, Previous, Prefix, Suffix and Owner. Use the view drop-down > **Edit current view** > **Columns** to add any that are missing. A column that is not in the view is not available to the format.
+4. Open the layout drop-down at the top right (**List** / **Compact list** / **Gallery**) and check that **Gallery** is selected. Then choose **Format current view**.
+5. In the **Format view** pane, make sure **Gallery** is selected, then choose **Advanced mode** at the bottom.
+6. Select everything in the editor and delete it. Open [kpi-scorecard-gallery.json](./kpi-scorecard-gallery.json), copy the whole file and paste it in. The first line of the pasted JSON should reference `tile-formatting.schema.json`.
+7. Select **Preview** to check the tiles, then **Save**.
 
-**Gallery view (tiles, `kpi-scorecard-gallery.json`)**
+#### List view (one card per row, `kpi-scorecard.json`)
 
-1. Create a second view as above, named `KPI Scorecard (Gallery)`, with the same columns.
-2. From the layout drop-down at the top right, choose **Gallery** so the view uses the tile layout.
-3. Choose **Format current view**, then **Advanced mode**. The pane should say **Gallery**; if it says **List**, switch the layout to Gallery first.
-4. Delete the existing JSON, paste the contents of [kpi-scorecard-gallery.json](./kpi-scorecard-gallery.json), and select **Preview**.
-5. Select **Save**.
+1. Open the view drop-down at the top right and choose **Create new view**.
+2. Name the view `KPI Scorecard`, choose **List** as the view type and select **Create**.
+3. Add the same columns as in step 3 above.
+4. Open the layout drop-down, make sure **List** is selected, and choose **Format current view**.
+5. In the **Format view** pane, make sure **List** is selected, then choose **Advanced mode**.
+6. Replace the editor contents with [kpi-scorecard.json](./kpi-scorecard.json). The first line should reference `view-formatting.schema.json`.
+7. Select **Preview**, then **Save**.
 
-> The List and Gallery formats are not interchangeable. Pasting the row format into a Gallery view, or the tile format into a List view, has no visible effect or shows an error. Each layout needs its own file.
+#### Using the views
+
+- Pick a view from the view drop-down at the top right. Each layout keeps its own format, so the List and Gallery views can sit side by side on the same list.
+- In the Gallery view, select a tile to open the item. Tiles are a fixed size and wrap into as many columns as fit the page width.
+- To change the thresholds, colours or tile size, open **Format current view** > **Advanced mode** again and edit the JSON. The tile size is the `height` and `width` at the top of `kpi-scorecard-gallery.json`.
+- To remove the formatting, open **Format current view** > **Advanced mode**, clear the editor and save.
+
+> The List and Gallery formats are not interchangeable. Each layout needs its own file, and a format pasted into the wrong layout is rejected or ignored. If **Preview** shows an error or the view looks unformatted, check that the layout shown in the **Format view** pane matches the file you pasted.
+
+### Sample data
 
 Sample items used for the screenshot:
 
