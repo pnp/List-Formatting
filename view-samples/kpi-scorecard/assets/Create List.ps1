@@ -1,8 +1,7 @@
 <#
 .SYNOPSIS
   Creates a "KPIs" list with the columns and sample items used by the KPI Scorecard sample,
-  then creates a List-layout view (kpi-scorecard.json: one landscape card per row) and a
-  Gallery view (kpi-scorecard-gallery.json: a grid of tiles).
+  then creates a Gallery view and applies the tile format (kpi-scorecard-gallery.json).
 
 .DESCRIPTION
   Requires PnP.PowerShell (https://pnp.github.io/powershell/) and an Entra ID app registration
@@ -25,19 +24,14 @@ param(
   [Parameter(Mandatory)] [string] $ClientId,
   [string] $ListName = "KPIs",
   [string] $ViewName = "KPI Scorecard",
-  [string] $GalleryViewName = "KPI Scorecard (Gallery)",
-  # Path to the format JSON. Defaults to kpi-scorecard.json, one folder up from this script.
-  [string] $FormatPath = (Join-Path (Split-Path $PSScriptRoot -Parent) "kpi-scorecard.json"),
   # Path to the Gallery (tile) format JSON. Defaults to kpi-scorecard-gallery.json, one folder up from this script.
-  [string] $GalleryFormatPath = (Join-Path (Split-Path $PSScriptRoot -Parent) "kpi-scorecard-gallery.json"),
+  [string] $FormatPath = (Join-Path (Split-Path $PSScriptRoot -Parent) "kpi-scorecard-gallery.json"),
   # Optional list of people (emails or UPNs) to assign as Owner, round-robin. Defaults to the signed-in user.
   [string[]] $OwnerEmails,
   [switch] $SkipSampleData,
   # Only add the six items shown in the README screenshot, not the extra dummy data.
   [switch] $ScreenshotDataOnly,
-  [switch] $SkipView,
-  # Do not create the Gallery view.
-  [switch] $SkipGalleryView
+  [switch] $SkipView
 )
 
 $ErrorActionPreference = "Stop"
@@ -50,9 +44,9 @@ if (Get-PnPList -Identity $ListName -ErrorAction SilentlyContinue) {
   throw "A list named '$ListName' already exists on this site. Choose another -ListName or delete the list first."
 }
 New-PnPList -Title $ListName -Template GenericList -OnQuickLaunch | Out-Null
-Set-PnPList -Identity $ListName -Description "KPIs with value, target, previous period and direction, shown as scorecard cards." | Out-Null
+Set-PnPList -Identity $ListName -Description "KPIs with value, target, previous period and direction, shown as gallery tiles." | Out-Null
 
-# Add columns. Internal names must match the ones used in kpi-scorecard.json.
+# Add columns. Internal names must match the ones used in kpi-scorecard-gallery.json.
 Add-PnPField -List $ListName -DisplayName "Category"  -InternalName "Category"  -Type Choice -AddToDefaultView `
   -Choices @("Finance", "Customer", "People", "Delivery", "Operations") | Out-Null
 Add-PnPField -List $ListName -DisplayName "Direction" -InternalName "Direction" -Type Choice -AddToDefaultView `
@@ -116,7 +110,7 @@ if (-not $SkipSampleData) {
   Write-Host "Added $($items.Count) sample items (owners: $($OwnerEmails -join ', '))." -ForegroundColor Green
 }
 
-# Create the view and apply the format
+# Create the Gallery view and apply the tile format
 if (-not $SkipView) {
   if (-not (Test-Path $FormatPath)) {
     Write-Warning "Format file not found at '$FormatPath'. Skipping the view; paste the JSON in manually."
@@ -128,34 +122,13 @@ if (-not $SkipView) {
   $view = Add-PnPView -List $ListName -Title $ViewName -Fields $fields -SetAsDefault
 
   try {
-    # The List layout uses the row format, stored in the view's CustomFormatter property.
-    Set-PnPView -List $ListName -Identity $view -Values @{ CustomFormatter = $json } | Out-Null
-    Write-Host "View '$ViewName' created with the card format applied." -ForegroundColor Green
+    # ViewType2 = TILES switches the view to the Gallery layout; the tile format is stored in CustomFormatter.
+    Set-PnPView -List $ListName -Identity $view -Values @{ ViewType2 = "TILES"; CustomFormatter = $json } | Out-Null
+    Write-Host "Gallery view '$ViewName' created with the tile format applied." -ForegroundColor Green
   }
   catch {
     Write-Warning "Could not apply the format automatically: $($_.Exception.Message)"
-    Write-Host "Finish manually: open the view, then Format current view > Advanced mode and paste $(Split-Path $FormatPath -Leaf)." -ForegroundColor Yellow
-  }
-}
-
-# Create the Gallery view and apply the tile format
-if (-not $SkipView -and -not $SkipGalleryView) {
-  if (-not (Test-Path $GalleryFormatPath)) {
-    Write-Warning "Gallery format file not found at '$GalleryFormatPath'. Skipping the Gallery view; paste the JSON in manually."
-  }
-  else {
-    $galleryJson = Get-Content -Path $GalleryFormatPath -Raw
-    $fields = @("Title", "Category", "Direction", "Value", "Target", "Previous", "Prefix", "Suffix", "Owner")
-    $galleryView = Add-PnPView -List $ListName -Title $GalleryViewName -Fields $fields
-    try {
-      # ViewType2 = TILES switches the view to the Gallery layout; the tile format is stored in CustomFormatter.
-      Set-PnPView -List $ListName -Identity $galleryView -Values @{ ViewType2 = "TILES"; CustomFormatter = $galleryJson } | Out-Null
-      Write-Host "View '$GalleryViewName' created with the tile format applied." -ForegroundColor Green
-    }
-    catch {
-      Write-Warning "Could not apply the Gallery format automatically: $($_.Exception.Message)"
-      Write-Host "Finish manually: open the view, switch it to Gallery (View options > Gallery), then Format current view > Advanced mode and paste $(Split-Path $GalleryFormatPath -Leaf)." -ForegroundColor Yellow
-    }
+    Write-Host "Finish manually: open the view, switch it to Gallery, then Format current view > Advanced mode and paste $(Split-Path $FormatPath -Leaf)." -ForegroundColor Yellow
   }
 }
 
