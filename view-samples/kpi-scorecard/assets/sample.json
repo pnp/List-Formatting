@@ -1,6 +1,7 @@
 [
   {
     "name": "pnp-list-formatting-kpi-scorecard",
+    "version": "1.1",
     "reponame": "kpi-scorecard",
     "source": "pnp",
     "title": "KPI Scorecard",
