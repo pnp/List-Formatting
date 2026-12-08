@@ -16,6 +16,9 @@
       "SharePoint",
       "Microsoft Lists"
     ],
+    "categories": [
+      "Gallery"
+    ],
     "metadata": [
       {
         "key": "LIST-SAMPLE-TYPE",
