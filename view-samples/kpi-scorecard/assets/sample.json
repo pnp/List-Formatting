@@ -2,11 +2,10 @@
   {
     "name": "pnp-list-formatting-kpi-scorecard",
     "reponame": "kpi-scorecard",
-    "version": "1.0.0.0",
     "source": "pnp",
     "title": "KPI Scorecard",
     "shortDescription": "This sample displays each KPI as a gallery tile with the current value, target progress, trend against the previous period and red/amber/green status.",
-    "url": "https://github.com/pnp/list-formatting/tree/master/view-samples/kpi-scorecard",
+    "url": "https://github.com/pnp/List-Formatting/tree/master/view-samples/kpi-scorecard",
     "longDescription": [
       "This sample formats a Gallery view so that each KPI is a tile. Each tile shows the KPI name, category, owner, current value with optional prefix and suffix, the change since the previous period, and a progress bar with a target marker. A Direction column controls whether higher or lower values are better, so metrics such as churn or defect counts are coloured correctly."
     ],
@@ -15,9 +14,6 @@
     "products": [
       "SharePoint",
       "Microsoft Lists"
-    ],
-    "categories": [
-      "Status / Progress"
     ],
     "metadata": [
       {
@@ -30,7 +26,7 @@
       },
       {
         "key": "SAMPLE-CATEGORIES",
-        "value": "Cards, Status / Progress, Trending"
+        "value": "Gallery"
       },
       {
         "key": "LIST-COLUMN-TYPE",
@@ -42,7 +38,7 @@
       },
       {
         "key": "FORMATTING-OPERATORS",
-        "value": "abs, floor, getUserImage"
+        "value": "getUserImage"
       },
       {
         "key": "FORMATTING-ACTIONS",
@@ -54,7 +50,7 @@
       },
       {
         "key": "CLASSES",
-        "value": ""
+        "value": "sp-card-defaultClickButton"
       }
     ],
     "thumbnails": [
@@ -68,7 +64,8 @@
     "authors": [
       {
         "gitHubAccount": "sudeepghatak",
-        "pictureUrl": "https://github.com/sudeepghatak.png"
+        "pictureUrl": "https://github.com/sudeepghatak.png",
+        "name": "sudeepghatak"
       }
     ],
     "references": [
