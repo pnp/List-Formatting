@@ -31,6 +31,25 @@ We can use the `join` or `toString` functions on the value first and then nest t
 
 `"=if(indexOf(join(@currentField,''),'dog') != -1, 'Yes', 'No')`
 
+### Match a whole choice when you adapt the sample
+
+The sample searches the text produced by `join`. If you reuse this pattern with choices that share part of a name, an empty separator can give a false match. For example, searching for `Beer` also finds it in `Root Beer`.
+
+One way to keep the `join` pattern is to add a separator before and after each choice and search with the same boundaries:
+
+```text
+=if(indexOf('|' + join(@currentField,'|') + '|','|Beer|') != -1, 'Yes', 'No')
+```
+
+| Selected choices | Match for Beer |
+| --- | --- |
+| Beer | Yes |
+| Water, Beer | Yes |
+| Root Beer | No |
+| No selection | No |
+
+Choose a separator that cannot occur in any of your choice labels. See the [formatting syntax reference](https://learn.microsoft.com/en-us/sharepoint/dev/declarative-customization/formatting-syntax-reference#operator) for more on `join` and `indexOf`.
+
 ## View requirements
 - This format can be applied to a Multi-Select Choice column
 - This format uses operators only available in SharePoint Online and cannot be used in SharePoint 2019
