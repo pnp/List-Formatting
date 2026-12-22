@@ -25,7 +25,7 @@ Progress of 100% or more always means on target or better.
 - **Amber**: 90% to under 100%
 - **Red**: under 90%
 
-The trend arrow shows the raw direction of change, but its colour shows whether the change is good for that metric. The 100% and 90% thresholds appear in the colour expressions in the JSON (the `>= 1` and `>= 0.9` tests) and can be changed there. They are repeated in both files, so change them in both.
+The trend arrow shows the raw direction of change, but its colour shows whether the change is good for that metric. The tile also shows the status as a word (**On track**, **At risk** or **Off track**) next to the percentage, so the status does not rely on colour alone. The 100% and 90% thresholds appear in the colour expression on the tile's outer element (the `>= 1` and `>= 0.9` tests) and again in the status text beside the percentage. Change every occurrence. The border, progress bar and percentage all take their colour from the outer element, so the colour itself only needs changing in one place.
 
 ## View requirements
 
@@ -96,6 +96,8 @@ The first six items used for the screenshot:
 - Totals across KPIs are not possible in view formatting.
 - If **Target** is 0 or less, progress is shown as 100%. If **Value** and **Target** are both 0, the bar is empty.
 - If **Direction** is blank, the tile is treated as higher-is-better.
+- If **Value** is 0 or negative, the progress bar is empty. If **Target** is 0 or negative, the target marker sits at the start of the bar.
+- If **Owner** is blank, the avatar and name are hidden.
 
 ## Sample
 
@@ -109,6 +111,7 @@ Version|Date|Comments
 -------|----|--------
 1.0|December 1, 2026|Initial release
 1.1|December 1, 2026|Changed to a Gallery view format
+1.2|December 22, 2026|Single status colour on the tile, status word, darker amber for contrast, guards for zero or negative Value and Target, hide blank Owner
 
 ## Disclaimer
 **THIS CODE IS PROVIDED *AS IS* WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING ANY IMPLIED WARRANTIES OF FITNESS FOR A PARTICULAR PURPOSE, MERCHANTABILITY, OR NON-INFRINGEMENT.**

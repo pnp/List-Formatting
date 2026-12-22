@@ -1,7 +1,7 @@
 [
   {
     "name": "pnp-list-formatting-kpi-scorecard",
-    "version": "1.1",
+    "version": "1.2",
     "reponame": "kpi-scorecard",
     "source": "pnp",
     "title": "KPI Scorecard",
@@ -11,7 +11,7 @@
       "This sample formats a Gallery view so that each KPI is a tile. Each tile shows the KPI name, category, owner, current value with optional prefix and suffix, the change since the previous period, and a progress bar with a target marker. A Direction column controls whether higher or lower values are better, so metrics such as churn or defect counts are coloured correctly."
     ],
     "creationDateTime": "2026-12-01T00:00:00.000Z",
-    "updateDateTime": "2026-12-01T00:00:00.000Z",
+    "updateDateTime": "2026-12-22T00:00:00.000Z",
     "products": [
       "SharePoint",
       "Microsoft Lists"
