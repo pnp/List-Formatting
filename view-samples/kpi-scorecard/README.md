@@ -108,9 +108,9 @@ kpi-scorecard-gallery.json | [sudeepghatak](https://github.com/sudeepghatak)
 ## Version history
 
 Version|Date|Comments
--------|----|--------
+-------|----|---------
 1.0|December 1, 2026|Initial release
-1.1|December 1, 2026|Changed to a Gallery view format
+1.1|December 4, 2026|Changed to a Gallery view format
 1.2|December 22, 2026|Single status colour on the tile, status word, darker amber for contrast, guards for zero or negative Value and Target, hide blank Owner
 
 ## Disclaimer
